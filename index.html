@@ -230,8 +230,8 @@ details.exdone[open]{padding-bottom:14px}
 .m1{margin:6px 0 10px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 12px}
 .vs figure{margin:0;text-align:center}
-.vs svg{width:100%;max-width:190px;height:auto;display:block;margin:0 auto}
-.vs figcaption b{display:block;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:850;font-size:30px;line-height:1}
+.vs svg{width:100%;max-width:220px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.18);height:auto;display:block;margin:0 auto}
+.vs figcaption{margin-top:10px}.vs figcaption b{display:block;font-family:Archivo,sans-serif;font-stretch:75%;font-weight:850;font-size:30px;line-height:1}
 .vs figcaption span{font-size:13px;color:var(--mut)}
 .pill{display:inline-block;background:#fff;color:#c0222a;font-weight:700;border-radius:20px;padding:1px 10px;margin-right:4px}
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
@@ -524,6 +524,86 @@ const topOf=it=>{const t=String(it[2]).split("–").pop();if(it[4]==="x")return 
 function figStatic(id,t){const a=AN[id];if(!a)return"";return `<svg viewBox="0 -10 120 106" aria-hidden="true">${a.pr.includes("nofloor")?"":`<path d="M4 92.5H116" stroke="var(--line)" stroke-width="2"/>`}${propsBack(a.pr)}${figMarkup(blend(a.A,a.B,t??.85),a.pr,id)}</svg>`}
 function ring(n,total,size,fg,bg,label){const r=size/2-7,C=2*Math.PI*r,seg=C/total,gap=total>1?5:0;let arcs="";for(let i=0;i<total;i++){arcs+=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${i<n?fg:bg}" stroke-width="9" stroke-dasharray="${Math.max(seg-gap,1)} ${C}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 ${size/2} ${size/2})" stroke-linecap="butt"/>`}
 return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="${n} of ${total} done">${arcs}<text x="50%" y="48%" text-anchor="middle" dominant-baseline="middle" font-family="Archivo,sans-serif" font-stretch="75%" font-weight="850" font-size="${size*.3}" fill="${fg}">${n}/${total}</text><text x="50%" y="70%" text-anchor="middle" font-size="12" font-weight="600" fill="${fg}" opacity=".85">${label}</text></svg>`}
+function physique(r,goal){r=r||1.3;const t=Math.max(0,Math.min(1,(r-1.05)/.55)),fat=goal?0:1-t,def=goal?1:Math.max(.06,t*.85);
+const S=48+10*(goal?1:t),W=Math.max(31,Math.min(45,S/r*.93));const u=(goal?"g":"n")+Math.round(r*100);
+const X=(s,dx)=>(100+s*dx).toFixed(1);const ink="#141416",line=`stroke="${ink}" stroke-linecap="round" stroke-linejoin="round" fill="none"`;
+const fillHalf=s=>`M100 50L${X(s,10)} 50C${X(s,10.5)} 60 ${X(s,11)} 66 ${X(s,13)} 70C${X(s,22)} 74 ${X(s,S-26)} 76 ${X(s,S-15)} 81C${X(s,S-5)} 83 ${X(s,S+1)} 92 ${X(s,S+1)} 104C${X(s,S+1)} 112 ${X(s,S-4)} 119 ${X(s,S-9)} 123C${X(s,S-10+fat*3)} 140 ${X(s,W+8+fat*3)} 150 ${X(s,W+3+fat*6)} 172C${X(s,W+1+fat*9)} 184 ${X(s,W+fat*8)} 196 ${X(s,W+2-fat*2)} 205L100 205Z`;
+const outHalf=s=>`M${X(s,10)} 58C${X(s,10.5)} 62 ${X(s,11)} 66 ${X(s,13)} 70C${X(s,22)} 74 ${X(s,S-26)} 76 ${X(s,S-15)} 81C${X(s,S-5)} 83 ${X(s,S+1)} 92 ${X(s,S+1)} 104C${X(s,S+1)} 112 ${X(s,S-4)} 119 ${X(s,S-9)} 123C${X(s,S-10+fat*3)} 140 ${X(s,W+8+fat*3)} 150 ${X(s,W+3+fat*6)} 172C${X(s,W+1+fat*9)} 184 ${X(s,W+fat*8)} 196 ${X(s,W+2-fat*2)} 203`;
+const delt=s=>`M${X(s,S-15)} 81C${X(s,S-5)} 83 ${X(s,S+1)} 92 ${X(s,S+1)} 104C${X(s,S+1)} 112 ${X(s,S-4)} 119 ${X(s,S-9)} 123C${X(s,S-14)} 112 ${X(s,S-18)} 96 ${X(s,S-15)} 81Z`;
+const deltOut=s=>`M${X(s,S-15)} 81C${X(s,S-5)} 83 ${X(s,S+1)} 92 ${X(s,S+1)} 104C${X(s,S+1)} 112 ${X(s,S-4)} 119 ${X(s,S-9)} 123`;
+const arm=s=>`M${X(s,S-5)} 98C${X(s,S+6)} 102 ${X(s,S+9)} 124 ${X(s,S+7)} 146C${X(s,S+6)} 156 ${X(s,S+4)} 162 ${X(s,S+5)} 169C${X(s,S+9)} 183 ${X(s,S+9)} 200 ${X(s,S+5)} 223L${X(s,S-5)} 225C${X(s,S-7)} 207 ${X(s,S-10)} 188 ${X(s,S-10)} 173C${X(s,S-12)} 160 ${X(s,S-16-2*(goal?1:t))} 140 ${X(s,S-13)} 116Z`;
+const hand=s=>`M${X(s,S+5)} 220C${X(s,S+8)} 232 ${X(s,S+6)} 247 ${X(s,S)} 249C${X(s,S-6)} 250 ${X(s,S-8)} 238 ${X(s,S-6)} 222Z`;
+const pd=fat*7;
+const armLines=s=>{let o="";const a=v=>(v*def).toFixed(2);o+=`<path d="M${X(s,S-9)} 168q${s*4} 2 ${s*7} 0" ${line} stroke-width=".9" opacity=".45"/>`;o+=`<path d="M${X(s,S-10)} 124C${X(s,S-4)} 134 ${X(s,S-3)} 150 ${X(s,S-6)} 163" ${line} stroke-width="1.1" opacity="${a(.75)}"/>`;
+o+=`<path d="M${X(s,S-7)} 176C${X(s,S-2)} 189 ${X(s,S)} 204 ${X(s,S-1)} 219" ${line} stroke-width="1" opacity="${a(.6)}"/>`;
+o+=`<path d="M${X(s,S+5)} 108C${X(s,S+8)} 120 ${X(s,S+8)} 135 ${X(s,S+5)} 150C${X(s,S+3)} 135 ${X(s,S+2)} 120 ${X(s,S+5)} 108Z" fill="${ink}" opacity="${a(.25)}"/>`;
+return o};
+const muscles=s=>{let o="";const a=v=>(v*def).toFixed(2);
+// pec lower edge + shadow
+o+=`<path d="M${X(s,S-11)} ${112+pd}C${X(s,S-14)} ${126+pd} ${X(s,26)} ${133+pd} ${X(s,16)} ${132+pd}C${X(s,9)} ${131+pd} ${X(s,4)} ${127+pd} ${X(s,1.5)} ${121+pd}L${X(s,1.5)} ${126+pd}C${X(s,5)} ${133+pd} ${X(s,12)} ${137+pd} ${X(s,18)} ${136.5+pd}C${X(s,28)} ${136+pd} ${X(s,S-13)} ${129+pd} ${X(s,S-10)} ${117+pd}Z" fill="${ink}" opacity="${(.22+.25*def).toFixed(2)}"/>`;
+o+=`<path d="M${X(s,S-11)} ${112+pd}C${X(s,S-14)} ${126+pd} ${X(s,26)} ${133+pd} ${X(s,16)} ${132+pd}C${X(s,9)} ${131+pd} ${X(s,4)} ${127+pd} ${X(s,1.5)} ${121+pd}" ${line} stroke-width="1.3" opacity="${(.45+.45*def).toFixed(2)}"/>`;
+// pec/delt split + clavicle
+o+=`<path d="M${X(s,4)} 73C${X(s,14)} 75 ${X(s,S-26)} 77 ${X(s,S-16)} 80" ${line} stroke-width=".9" opacity=".45"/>`;
+o+=`<path d="M${X(s,7)} 57C${X(s,6)} 63 ${X(s,4)} 68 ${X(s,2)} 72" ${line} stroke-width=".8" opacity=".4"/>`;
+// delt cap shading (moved)
+if(0)o+=`<path d="M${X(s,S-14)} 82C${X(s,S-3)} 84 ${X(s,S+1)} 95 ${X(s,S)} 106C${X(s,S-4)} 98 ${X(s,S-9)} 90 ${X(s,S-14)} 82Z" fill="${ink}" opacity="${a(.22)}"/>`;
+// serratus
+for(let i=0;i<3;i++)o+=`<path d="M${X(s,S-17-i*2)} ${127+i*8}l${-s*6} 3.5" ${line} stroke-width="1.1" opacity="${a(.7)}"/>`;
+// hatching on the shaded side
+if(s===1)for(let i=0;i<4;i++)o+=`<path d="M${X(1,W+3)} ${146+i*6}l-4 3" ${line} stroke-width=".7" opacity="${a(.35)}"/>`;
+// abs
+const ys=[142,157,172];
+o+=`<path d="M${X(s,17)} ${131+pd}C${X(s,20)} 152 ${X(s,18)} 182 ${X(s,10)} 204" ${line} stroke-width="1.1" opacity="${a(.75)}"/>`;
+ys.forEach((y,i)=>{o+=`<path d="M${X(s,1.5)} ${y}C${X(s,6)} ${y+2.2} ${X(s,12)} ${y+1.5} ${X(s,17.5-i*.3)} ${y-1}" ${line} stroke-width="1.3" opacity="${a(.85)}"/>`;
+o+=`<path d="M${X(s,2)} ${y+.8}C${X(s,7)} ${y+3.6} ${X(s,12)} ${y+3} ${X(s,17)} ${y+.5}C${X(s,12)} ${y+5} ${X(s,6)} ${y+5.5} ${X(s,2)} ${y+4}Z" fill="${ink}" opacity="${a(.3)}"/>`;
+o+=`<ellipse cx="${X(s,9.5)}" cy="${y-6.5}" rx="5" ry="4" fill="#fff" opacity="${a(.28)}"/>`});
+o+=`<ellipse cx="${X(s,9)}" cy="${186}" rx="4.5" ry="5" fill="#fff" opacity="${a(.2)}"/>`;
+// obliques + V-line
+o+=`<path d="M${X(s,W+5+fat*5)} 158C${X(s,W+1)} 176 ${X(s,22)} 192 ${X(s,12)} 205" ${line} stroke-width="1.2" opacity="${a(.8)}"/>`;
+o+=`<path d="M${X(s,W+5+fat*5)} 158C${X(s,W+1)} 176 ${X(s,22)} 192 ${X(s,12)} 205L${X(s,W+1)} 205C${X(s,W+1)} 190 ${X(s,W+3)} 172 ${X(s,W+5+fat*5)} 158Z" fill="${ink}" opacity="${a(.18)}"/>`;
+return o};
+const gl=`<defs><radialGradient id="bg${u}" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#3a3a40"/><stop offset=".55" stop-color="#141417"/><stop offset="1" stop-color="#060607"/></radialGradient>
+<linearGradient id="sk${u}" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="165" y2="0"><stop offset="0" stop-color="#fbfbfb"/><stop offset=".55" stop-color="#e9e9e9"/><stop offset="1" stop-color="#b9b9bc"/></linearGradient>
+<linearGradient id="sh${u}" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="168" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+<linearGradient id="pt${u}" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="160" y2="0"><stop offset="0" stop-color="#34343a"/><stop offset=".5" stop-color="#202024"/><stop offset="1" stop-color="#0e0e10"/></linearGradient>
+<clipPath id="ct${u}"><path d="${fillHalf(1)}"/><path d="${fillHalf(-1)}"/></clipPath><clipPath id="ca${u}"><path d="${arm(1)}"/><path d="${arm(-1)}"/><path d="${delt(1)}"/><path d="${delt(-1)}"/><path d="${hand(1)}"/><path d="${hand(-1)}"/></clipPath></defs>`;
+const skin=`fill="url(#sk${u})"`;
+let o=`<svg viewBox="0 0 200 280" role="img" aria-label="${goal?"Goal physique":"Your shape now"}">${gl}<rect width="200" height="280" rx="14" fill="url(#bg${u})"/><ellipse cx="100" cy="150" rx="86" ry="120" fill="#fff" opacity=".05"/>`;
+o+=`<g transform="translate(0 6)">`;
+// torso fill + detail
+o+=`<path d="${fillHalf(1)}" ${skin}/><path d="${fillHalf(-1)}" ${skin}/>`;
+o+=muscles(1)+muscles(-1);
+o+=`<path d="M100 86V${119+pd}" ${line} stroke-width="1" opacity="${(.25+.5*def).toFixed(2)}"/>`;
+o+=`<path d="M100 ${130+pd}V200" ${line} stroke-width="1.3" opacity="${(.2+.7*def).toFixed(2)}"/><ellipse cx="100" cy="${190+fat*2}" rx="1.6" ry="2.4" fill="${ink}" opacity=".7"/>`;
+if(fat>.15)o+=`<ellipse cx="96" cy="${176}" rx="${W*.7}" ry="22" fill="#fff" opacity="${(.22*fat).toFixed(2)}"/><path d="M${X(-1,W-1)} 199C${X(-1,W/2)} ${206} ${X(1,W/2)} ${206} ${X(1,W-1)} 199L${X(1,W)} 205H${X(-1,W)}Z" fill="${ink}" opacity="${(.4*fat).toFixed(2)}"/><path d="M${X(-1,W-3)} ${197}C${X(-1,W/2)} ${203+fat*4} ${X(1,W/2)} ${203+fat*4} ${X(1,W-3)} 197" ${line} stroke-width="1.3" opacity="${(.8*fat).toFixed(2)}"/><path d="M${X(-1,W-6)} 176C${X(-1,W-9)} 186 ${X(-1,W-8)} 194 ${X(-1,W-4)} 198M${X(1,W-6)} 176C${X(1,W-9)} 186 ${X(1,W-8)} 194 ${X(1,W-4)} 198" ${line} stroke-width="1" opacity="${(.4*fat).toFixed(2)}"/><path d="M${X(-1,W-4)} 160C${X(-1,W/2)} ${150+fat*2} ${X(1,W/2)} ${150+fat*2} ${X(1,W-4)} 160" ${line} stroke-width="1" opacity="${(.25*fat).toFixed(2)}"/>`;
+o+=`<rect x="0" y="40" width="200" height="166" fill="url(#sh${u})" clip-path="url(#ct${u})"/>`;
+o+=`<path d="${outHalf(1)}" ${line} stroke-width="1.6"/><path d="${outHalf(-1)}" ${line} stroke-width="1.6"/>`;
+// pants
+const PW=W+3;o+=`<path d="M${X(-1,PW)} 203L${X(1,PW)} 203C${X(1,PW+7)} 228 ${X(1,PW+12)} 256 ${X(1,PW+15)} 282L${X(-1,PW+15)} 282C${X(-1,PW+12)} 256 ${X(-1,PW+7)} 228 ${X(-1,PW)} 203Z" fill="url(#pt${u})" stroke="${ink}" stroke-width="1.4"/>
+<path d="M${X(-1,PW+.5)} 211H${X(1,PW+.5)}" stroke="#4a4a52" stroke-width="1.2"/><path d="M100 214V282M${X(1,PW-6)} 222C${X(1,PW-2)} 240 ${X(1,PW+2)} 258 ${X(1,PW+4)} 282M${X(-1,PW-6)} 222C${X(-1,PW-2)} 240 ${X(-1,PW+2)} 258 ${X(-1,PW+4)} 282M${X(1,10)} 232c4 10 6 24 5 50M${X(-1,10)} 232c-4 10-6 24-5 50" stroke="#3c3c44" stroke-width="1" fill="none"/>
+<path d="M97 208C95 222 96 238 95 252M103 208C105 222 104 238 105 254" stroke="#e8e8ea" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M94.5 251.5v4M104.5 253.5v4" stroke="#e8e8ea" stroke-width="2.4" stroke-linecap="round"/>`;
+
+// arms + hands in front of pants
+[1,-1].forEach(s=>{o+=`<path d="${arm(s)}" ${skin} stroke="${ink}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${X(s,S+5)} 215C${X(s,S+8)} 232 ${X(s,S+6)} 247 ${X(s,S)} 249C${X(s,S-6)} 250 ${X(s,S-8)} 238 ${X(s,S-6)} 215Z" ${skin}/><path d="M${X(s,S+5)} 222C${X(s,S+8)} 232 ${X(s,S+6)} 247 ${X(s,S)} 249C${X(s,S-6)} 250 ${X(s,S-8)} 238 ${X(s,S-6)} 224" ${line} stroke-width="1.4"/><path d="M${X(s,S-6)} 229C${X(s,S-2)} 233 ${X(s,S-1)} 238 ${X(s,S-4)} 242M${X(s,S+1)} 240l${s*4} 1M${X(s,S+1)} 245l${s*3} 0" ${line} stroke-width=".9" opacity=".55"/>`+armLines(s);
+o+=`<path d="${delt(s)}" ${skin}/><path d="M${X(s,S-14)} 82C${X(s,S-3)} 84 ${X(s,S+1)} 95 ${X(s,S)} 106C${X(s,S-4)} 98 ${X(s,S-9)} 90 ${X(s,S-14)} 82Z" fill="${ink}" opacity="${(.22*def).toFixed(2)}"/><ellipse cx="${X(s,S-9)}" cy="94" rx="4.5" ry="7" fill="#fff" opacity="${(.3*def).toFixed(2)}"/><path d="M${X(s,S-15)} 84C${X(s,S-18)} 95 ${X(s,S-15)} 105 ${X(s,S-11)} ${112+pd}" ${line} stroke-width="1.1" opacity="${(.3+.5*def).toFixed(2)}"/>`});
+o+=`<rect x="0" y="40" width="200" height="220" fill="url(#sh${u})" clip-path="url(#ca${u})"/>`;
+[1,-1].forEach(s=>{o+=`<path d="${deltOut(s)}" ${line} stroke-width="1.6"/>`});
+o+=`</g>`;
+o+=`<g transform="translate(100 44) scale(1.2) translate(-100 -40)">`;
+// neck shadow + head
+o+=`<path d="M92 56C93 64 96 68 100 69C104 68 107 64 108 56Z" fill="${ink}" opacity=".18"/>`;
+
+o+=`<path d="M86 34C86 49 91 59 100 62C109 59 114 49 114 34C114 22 86 22 86 34Z" ${skin} stroke="${ink}" stroke-width="1.5"/>`;
+o+=`<path d="M100 62C109 59 114 49 114 34L114 44C112 54 107 59 100 62Z" fill="${ink}" opacity=".15"/>`;
+o+=`<path d="M88 40C92 46 108 46 112 40L112 45C108 50 92 50 88 45Z" fill="${ink}" opacity=".28"/>`;
+o+=`<path d="M100.5 47.5L99 52L101.5 52.5" ${line} stroke-width=".9" opacity=".7"/><path d="M96.5 56.2Q100 57.2 103.5 56.2" ${line} stroke-width="1" opacity=".75"/>`;
+// hair
+o+=`<path d="M82 44C79 36 80 26 85 20L82 13L89 16C91 10 96 7 101 8L104 2L107 9C112 9 117 13 118 18L124 17L120 24C122 31 121 38 118 45L115.5 37L113 47L110 37.5L106.5 48L103 38L100 49L97 38.5L93.5 47L91 37.5L88 46L85.5 38Z" fill="#121214" stroke="#050506" stroke-width="1"/>`;
+o+=`<path d="M90 17C96 13 104 13 110 16M86 25C92 19 100 19 104 21M107 24C111 22 115 25 117 29M93 30C96 27 99 27 101 28" stroke="#4a4a52" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+// necklace (dog tag)
+o+=`<path d="M91 60C92 74 97 84 100 88C103 84 108 74 109 60" stroke="#2a2a2e" stroke-width=".9" fill="none"/><rect x="97.5" y="87" width="5" height="8" rx="1.5" fill="#d4d4d8" stroke="${ink}" stroke-width=".8"/>`;
+o+=`</g>`;
+return o+`</svg>`}
 function torso(ratio,fill,goal){const cx=60,sw=40,ww=Math.max(18,Math.min(38,sw/ratio)),hw=ww+4;
 const half=s=>`M${cx} 33 L${cx+6*s} 33 C${cx+12*s} 37 ${cx+(sw-14)*s} 37 ${cx+(sw-6)*s} 41 C${cx+(sw+2)*s} 44 ${cx+(sw+3)*s} 54 ${cx+(sw-1)*s} 63 C${cx+(sw-6)*s} 80 ${cx+(ww+2)*s} 94 ${cx+ww*s} 110 C${cx+(ww-1)*s} 118 ${cx+(hw+1)*s} 126 ${cx+hw*s} 140 L${cx} 140 Z`;
 const arm=s=>{const x0=cx+(sw-1)*s,x1=cx+(sw+3)*s,x2=cx+(sw+4)*s;return `<path d="M${x0} 50 C${x0+5*s} 52 ${x1+5*s} 70 ${x1+3*s} 96 C${x2+3*s} 112 ${x2+2*s} 124 ${x2} 134 C${x2-4*s} 135 ${x2-6*s} 134 ${x2-6*s} 132 C${x1-3*s} 120 ${x1-6*s} 104 ${x1-6*s} 96 C${x0-6*s} 80 ${x0-8*s} 64 ${x0} 50Z" fill="${fill}" stroke="var(--card)" stroke-width="2"/>`};
@@ -658,9 +738,9 @@ const sd=[];for(let i=13;i>=0;i--){const ds=addDays(d,-i);sd.push(S.logs[ds]?.st
 return `<div class="band"><div class="wrap"><div class="kick">Progress</div><h1>${a1?f1(wOut(a1))+" "+WU()+" average":"Your trend"}</h1><p>${verdict}</p></div></div>
 <div class="wrap sec"><div class="card" id="calcard">${calCard()}</div>
 <div class="card">${forecastCard()}</div>
-<div class="card"><h3>Your V-shape</h3><div class="vs"><figure>${torso(r||1.3,"var(--fig)",false)}<figcaption><b>${r?r.toFixed(2):"–"}</b><span>you now</span></figcaption></figure><figure>${torso(1.6,"var(--red)",true)}<figcaption><b>1.60</b><span>your goal</span></figcaption></figure></div>
+<div class="card"><h3>Your V-shape</h3><div class="vs"><figure>${physique(r||1.3,false)}<figcaption><b>${r?r.toFixed(2):"–"}</b><span>you now</span></figcaption></figure><figure>${physique(1.6,true)}<figcaption><b>1.60</b><span>your goal</span></figcaption></figure></div>
 <div class="meter g" style="height:12px"><i style="width:${r?Math.min(100,Math.max(4,(r-1.2)/.4*100)):0}%"></i></div><div class="small mut" style="display:flex;justify-content:space-between;margin-top:4px"><span>1.20</span><span>1.40</span><span>1.60 goal</span></div>
-<p class="small" style="margin-top:10px">${r>=1.6?'<b class="ok">You hit the golden ratio.</b>':`Shoulders ${f1(lOut(t.m.shoulders))} ${LU()} ÷ waist ${f1(lOut(t.m.waist))} ${LU()}. To reach 1.6, your waist needs to get to ${f1(lOut(t.m.shoulders/1.6))} ${LU()} at today's shoulder size. Growing your shoulders gets you there sooner, and this plan does both.`}</p>${t.bf?`<p class="small mut">Estimated body fat: about ${Math.round(t.bf)}% (tape method, give or take 3%).</p>`:""}</div>
+<p class="small" style="margin-top:10px">${r>=1.6?'<b class="ok">You hit the golden ratio.</b>':`Shoulders ${f1(lOut(t.m.shoulders))} ${LU()} ÷ waist ${f1(lOut(t.m.waist))} ${LU()}. Losing fat shrinks your waist and training grows your shoulders. Both push this number up. Next stop: ${r<1.3?"1.30":r<1.4?"1.40":"1.50"}.`}</p>${t.bf?`<p class="small mut">Estimated body fat: about ${Math.round(t.bf)}% (tape method, give or take 3%).</p>`:""}</div>
 <div class="card"><h3>Weight, last 8 weeks</h3><p class="small mut">Dots are daily weigh-ins. The red line is the 7-day average, the number that matters.</p><div class="fig" id="wchart"></div></div>
 <div class="card"><h3>Progress photos</h3><p class="small mut">The mirror shows changes the scale misses. Take one every 2 weeks: same spot, same light, relaxed, front and side. Photos stay on this ${typeof window.claude!=="undefined"?"device's browser":"phone"} only.</p><div id="photos"><p class="mut small">Loading…</p></div><label class="btn" style="display:inline-flex;margin-top:10px">Add a photo<input type="file" accept="image/*" id="photo-in" hidden></label></div>
 <div class="card"><h3>Steps, last 14 days</h3><div class="steps">${sd.map(s=>`<i class="${s>=t.steps?"hit":""}" style="height:${Math.max(2,s/mx*100)}%"></i>`).join("")}</div><p class="small mut" style="margin-top:6px">Green = hit this week's goal of ${t.steps.toLocaleString()}.</p></div></div>`}
