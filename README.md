@@ -27,7 +27,10 @@ A personal fitness coach that runs as an installable web app (PWA). It's built f
   - personal bests are flagged, finished exercises fold away, and a celebration screen summarises the session
 - **Equipment-aware.** If you have no bench or pull-up bar, it swaps in alternatives.
 - **Easy weeks.** Every 8th week cuts one round from each exercise, so the body can recover.
-- **Daily log.** Morning weight, steps, and protein by tapping foods (or adding your own), plus a weekly tape measure.
+- **Faster or steady pace.** Faster adds a round to each day's main lift, a short fat-burning finisher (swings, thrusters or mountain climbers), a 25% calorie deficit and a higher step goal.
+- **Starting weights.** Every weighted exercise suggests a first weight, then adjusts from what you actually lift.
+- **Daily log.** Morning weight, steps, and protein by tapping foods (including Ghanaian staples) or adding your own, plus a weekly tape measure.
+- **Food guide.** What to eat most, what to measure and what to cut back on, built around local Ghanaian foods: a plate rule, a high-protein Tom Brown recipe, meal ideas and a sample day.
 - **Progress:**
   - a calendar of every session (tap a day to see exercises, rounds and weights)
   - a goal forecast: when abs should show and when the 1.6 ratio is reached, based on your real pace
