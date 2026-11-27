@@ -20,7 +20,7 @@ A personal fitness coach that runs as an installable web app (PWA). It's built f
 - **Pick a day.** The home screen shows Week N with Day 1 to Day 6 (Push / Pull / Legs, twice) plus an optional Day 7 bonus. It marks today, what's up next and what's already done this week.
 - **Guided workout page:**
   - a warm-up checklist, a running workout clock, and the screen stays on (Wake Lock)
-  - a looping animated figure for every exercise, with the working muscles highlighted in red
+  - a looping 3D figure for every exercise, with the working muscles highlighted in red. Turn it with the arrow buttons or by dragging to see it from the side, front or back
   - plain-language instructions: rounds and times, not gym jargon
   - tap-to-complete rounds with a rest timer that beeps and vibrates
   - after each exercise, one question ("did you hit the top number every round?") drives the next session's weight suggestion
@@ -43,7 +43,7 @@ A personal fitness coach that runs as an installable web app (PWA). It's built f
 ## How it's built
 
 - One self-contained `index.html`: vanilla JavaScript, CSS and inline SVG, with no framework and no build step.
-- Exercise animations use a 10-joint skeleton with two key poses per exercise. Each frame interpolates the joint angles (not positions), so limbs keep their length as they move.
+- Exercise animations use a skeleton with two key poses per exercise. Each frame interpolates the joint angles (not positions), so limbs keep their length, then lifts the pose into 3D (left and right limbs, grip and stance width) and projects it at the chosen viewing angle, drawing parts back to front.
 - Charts, rings, the calendar and the torso drawings are SVG or HTML, and the layout is mobile-first with light and dark themes.
 - `manifest.json` and `sw.js` make it installable and usable offline.
 
