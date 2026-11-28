@@ -23,5 +23,17 @@ s=s.replace(old,'<a class="btn ghost" href="#log">Log food & steps</a></div>${(S
 open(sys.argv[2],"w").write(s)
 
 old='</style>';i=s.index(old)
-s=s[:i]+'\n/* installed app: fit the phone like a native app */\nhtml{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%}\nbody{overflow-x:hidden;max-width:100%;padding-top:env(safe-area-inset-top,0px);overscroll-behavior-y:none}\nbody::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--band);z-index:20}\n'+s[i:]
+s=s[:i]+'\n/* installed app: fit the phone like a native app */\nhtml{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%}\nbody{overflow-x:hidden;max-width:100%;padding-top:env(safe-area-inset-top,0px);overscroll-behavior-y:none}\n.topbar{top:0;margin-top:calc(-1*var(--sat,env(safe-area-inset-top,0px)));padding-top:calc(var(--sat,env(safe-area-inset-top,0px)) + 8px)}\nbody::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--band);z-index:20}\n'+s[i:]
+open(sys.argv[2],"w").write(s)
+
+s=s.replace('env(safe-area-inset-top,0px)','var(--sat,env(safe-area-inset-top,0px))')
+fit='<script>(function(){var R=document.documentElement,done=0;function vw(){return R.clientWidth}function sw(){return Math.min(screen.width,screen.height)}'\
+ 'function remeta(){var o=document.querySelector("meta[name=viewport]");var n=document.createElement("meta");n.name="viewport";n.content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover";if(o)o.remove();document.head.prepend(n)}'\
+ 'function zoomFix(){var w=vw(),s=sw();if(s>0&&w>s*1.08){document.querySelectorAll("style").forEach(function(st){st.textContent=st.textContent.replace(/@media\\s*\\((min|max)-width:\\s*(\\d+)px\\)/g,function(m,k,v){v=+v;return (k=="min"?s>=v:s<=v)?"@media all":"@media not all"}).replace(/(\\d*\\.?\\d+)vw\\b/g,function(m,n){return (n*s/100).toFixed(2)+"px"})});R.style.zoom=(w/s).toFixed(4);R.classList.add("zfix")}}'\
+ 'function bar(){if(!navigator.standalone)return;var t=document.createElement("div");t.style.cssText="position:fixed;top:0;height:env(safe-area-inset-top,0px);visibility:hidden";document.body.appendChild(t);var h=t.getBoundingClientRect().height;t.remove();if(h<5){var z=parseFloat(R.style.zoom)||1;var px=(screen.height>=852?59:screen.height>=812?47:20);R.style.setProperty("--sat",(px/z).toFixed(1)+"px")}}'\
+ 'if(vw()>sw()*1.08)remeta();'\
+ 'function check(){if(done)return;done=1;zoomFix();bar()}'\
+ 'addEventListener("DOMContentLoaded",function(){setTimeout(check,60)});addEventListener("load",function(){setTimeout(check,250)})})()</script>'
+i=s.index('<meta name="apple-mobile-web-app-status-bar-style"')
+s=s[:i]+fit+'\n'+s[i:]
 open(sys.argv[2],"w").write(s)
