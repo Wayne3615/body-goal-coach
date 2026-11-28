@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Body Goal"><meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#d9232b"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Body Goal Coach</title>
 
@@ -262,6 +263,11 @@ svg.anim:active{cursor:grabbing}
 nav a.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--red)}
 nav a{position:relative}
 @media(max-width:420px){.day{grid-template-columns:72px minmax(0,1fr) 14px;gap:10px}.dfig svg{width:68px;height:60px}.dname{font-size:20px}.exh{grid-template-columns:96px minmax(0,1fr)}.anim{width:92px;height:81px}.today-strip .n{font-size:24px}}
+
+/* installed app: fit the phone like a native app */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;max-width:100%}
+body{overflow-x:hidden;max-width:100%;padding-top:env(safe-area-inset-top,0px);overscroll-behavior-y:none}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--band);z-index:20}
 </style>
 
 <div id="app"></div>
